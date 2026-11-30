@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emily 🖤</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080608;
+    color: #f5dce4;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #3b0c20 0%, #10070d 45%, #050405 100%);
+    z-index: -2;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #a31945;
+    animation: float 9s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: .7; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.small {
+    color: #c56a87;
+    letter-spacing: 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(55px, 12vw, 105px);
+    color: #f8d5df;
+    letter-spacing: 12px;
+    text-shadow: 0 0 25px #a51c4b;
+    margin: 20px 0;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #a51c4b; }
+    to { text-shadow: 0 0 35px #ff386d; }
+}
+
+.subtitle {
+    font-size: 23px;
+    font-style: italic;
+    color: #d79bad;
+}
+
+.scroll {
+    margin-top: 70px;
+    color: #9f6277;
+    letter-spacing: 4px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+section {
+    max-width: 850px;
+    margin: 70px auto;
+    padding: 35px 25px;
+    width: 90%;
+    border: 1px solid #572034;
+    border-radius: 15px;
+    background: rgba(30, 8, 18, .65);
+    box-shadow: 0 0 35px rgba(130, 15, 55, .13);
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    color: #edb4c5;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 22px;
+    line-height: 1.8;
+    color: #e6c7d1;
+}
+
+.items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.item {
+    border: 1px solid #84334f;
+    padding: 15px 25px;
+    border-radius: 30px;
+    color: #f0bdce;
+    font-size: 19px;
+    background: #230d17;
+    transition: .3s;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    background: #66152f;
+    box-shadow: 0 0 20px #a51c4b;
+}
+
+.rudra {
+    font-family: 'Cinzel', serif;
+    font-size: 45px;
+    color: #ff8da9;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px #e52b62;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #c04468;
+    color: #ffdce6;
+    padding: 15px 30px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 25px;
+}
+
+button:hover {
+    background: #761a3a;
+    box-shadow: 0 0 25px #e52b62;
+}
+
+#secret {
+    display: none;
+    margin-top: 25px;
+    color: #ff9eb9;
+    font-size: 25px;
+    font-style: italic;
+    animation: appear 1s ease;
+}
+
+footer {
+    padding: 60px 20px;
+    font-family: 'Cinzel', serif;
+    color: #d78da5;
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+footer span {
+    display: block;
+    color: #ff648e;
+    margin-top: 15px;
+    font-size: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="small">A little world made for someone special</div>
+    <h1>EMILY</h1>
+    <div class="subtitle">A beautiful little chaos 🥀</div>
+    <div class="scroll">SCROLL TO ENTER HER WORLD ↓</div>
+</header>
+
+<section>
+    <h2>✦ A Little About Her ✦</h2>
+    <p>
+        She's a beautiful contradiction — a little fire,
+        a little water, and a whole universe of mystery.
+        There's something about her that makes ordinary
+        moments feel like midnight magic.
+
+        Sweet enough to steal your heart, mischievous
+        enough to play with it. And perhaps her most
+        dangerous habit is being unforgettable. 🖤
+    </p>
+</section>
+
+<section>
+    <h2>♡ Things She Loves ♡</h2>
+    <div class="items">
+        <div class="item">🪩 Lava Lamps</div>
+        <div class="item">🌊 Water</div>
+        <div class="item">🔥 Fire</div>
+        <div class="item">🍜 Ramen</div>
+        <div class="item">🥑 Avocados</div>
+    </div>
+</section>
+
+<section>
+    <h2>☠ Things She Dislikes ☠</h2>
+    <div class="items">
+        <div class="item">🍄 Mushrooms</div>
+    </div>
+    <p style="margin-top:25px;font-style:italic;">
+        Don't even think about putting mushrooms in her ramen. 😭
+    </p>
+</section>
+
+<section>
+    <h2>♡ Her Favourite Person ♡</h2>
+    <div class="rudra">RUDRA</div>
+    <p style="margin-top:20px;">
+        Among all the things she could love,
+        one name holds a special place.
+
+        Maybe he's her favourite distraction,
+        her sweetest trouble, and her favourite notification. 😈
+    </p>
+</section>
+
+<section>
+    <h2>😈 A Little Secret...</h2>
+    <p>Emily, there's something waiting for you.</p>
+    <button onclick="showSecret()">Click if you dare 🖤</button>
+
+    <div id="secret">
+        You're dangerously adorable.
+        And Rudra might just be a little
+        too obsessed with you. ❤️‍🔥
+    </div>
+</section>
+
+<footer>
+    MADE WITH LOVE, MADNESS & MISCHIEF
+    <span>Made by Rudra for Emily 🥀</span>
+</footer>
+
+<script>
+function showSecret() {
+    const secret = document.getElementById("secret");
+    secret.style.display = "block";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "♥" : "🥀";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 7) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 13000);
+}
+
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
