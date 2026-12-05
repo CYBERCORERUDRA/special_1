@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sambhavi's Little World 🌸</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #ffe4ee, #eee2ff, #fff0df);
+    color: #76516f;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Floating decorations */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear forwards;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Entrance screen */
+
+#loginScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffdce9, #e8dcff);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.88);
+    box-shadow: 0 15px 45px rgba(180,110,160,0.2);
+    animation: appear 1s ease;
+}
+
+.login-box .flower {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.login-box h1 {
+    font-family: 'Pacifico', cursive;
+    color: #d76c9b;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.login-box p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #f3b6d0;
+    border-radius: 15px;
+    background: #fffafd;
+    color: #76516f;
+    font-family: inherit;
+    font-size: 16px;
+    margin: 12px 0 18px;
+    outline: none;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ef91b7, #b59af2);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 20px #e8a5cf;
+}
+
+#error {
+    color: #d45b83;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Main page */
+
+#mainPage {
+    display: none;
+    position: relative;
+    z-index: 1;
+    padding: 25px 18px;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header */
+
+.hero {
+    text-align: center;
+    padding: 65px 15px 45px;
+}
+
+.hero .top-emoji {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(40px, 8vw, 68px);
+    color: #d65e97;
+    text-shadow: 2px 3px 10px white;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+/* About card */
+
+.card {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 35px 28px;
+    text-align: center;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.78);
+    box-shadow: 0 10px 30px rgba(170,100,150,0.12);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(170,100,150,0.2);
+}
+
+.card h2 {
+    color: #d56b9d;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Likes section */
+
+.likes-heading {
+    text-align: center;
+    margin: 55px 0 30px;
+}
+
+.likes-heading h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 35px;
+    color: #d65e97;
+}
+
+.likes-heading p {
+    margin-top: 10px;
+}
+
+.likes-container {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.like-card {
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.85);
+    box-shadow: 0 8px 25px rgba(170,100,150,0.12);
+    transition: 0.35s;
+    animation: appear 1s ease;
+}
+
+.like-card:hover {
+    transform: translateY(-9px) rotate(-1deg);
+}
+
+.like-card .emoji {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.like-card h3 {
+    font-size: 21px;
+    color: #d46a9c;
+    margin-bottom: 10px;
+}
+
+.like-card p {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Bottom message */
+
+.final-message {
+    max-width: 750px;
+    margin: 60px auto 25px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 28px;
+    background: linear-gradient(120deg, #ffe4ee, #eee3ff);
+}
+
+.final-message h2 {
+    font-family: 'Pacifico', cursive;
+    font-size: 27px;
+    color: #d65e97;
+    margin-bottom: 15px;
+}
+
+.final-message p {
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #a06b92;
+    font-size: 14px;
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+    .login-box {
+        padding: 32px 20px;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .card {
+        padding: 27px 20px;
+    }
+
+    .likes-heading h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTRANCE SCREEN -->
+
+<div id="loginScreen">
+
+    <div class="login-box">
+
+        <div class="flower">🌸</div>
+
+        <h1>Hey, Sambhavi!</h1>
+
+        <p>
+            Someone has created a little corner
+            of the internet just for you! 💗
+            <br><br>
+            But first, let's unlock this little surprise.
+        </p>
+
+        <b>When were you born? 🎂</b>
+
+        <input type="date" id="dob">
+
+        <button onclick="unlockPage()">
+            Unlock My Surprise 💖
+        </button>
+
+        <div id="error"></div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div id="mainPage">
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="top-emoji">🦋 🌷 ✨</div>
+
+        <h1>Sambhavi</h1>
+
+        <p>A little world made just for you 💗</p>
+
+    </section>
+
+
+    <!-- ABOUT HER -->
+
+    <section class="card">
+
+        <h2>🌸 A Little About You 🌸</h2>
+
+        <p>
+            Some people make life a little more beautiful
+            just by being in it, and you're definitely
+            one of those people. You're someone who makes
+            ordinary moments special and brings a little
+            extra happiness into the lives of people around you.
+            This little website is a small reminder of how
+            special you are and how lucky I am to have you
+            as my friend. Always keep smiling and being
+            your wonderful self! 💕
+        </p>
+
+    </section>
+
+
+    <!-- LIKES -->
+
+    <section class="likes-heading">
+
+        <h2>Things You Love 💖</h2>
+
+        <p>A few little things that make you YOU! 🌷</p>
+
+    </section>
+
+
+    <section class="likes-container">
+
+        <!-- JAPAN -->
+
+        <div class="like-card">
+
+            <div class="emoji">🇯🇵</div>
+
+            <h3>Favourite Place</h3>
+
+            <p>
+                Japan! 🌸
+                <br>
+                A beautiful place filled with
+                cherry blossoms, lovely scenery
+                and so much charm.
+            </p>
+
+        </div>
+
+
+        <!-- CAT -->
+
+        <div class="like-card">
+
+            <div class="emoji">🐱</div>
+
+            <h3>Favourite Animal</h3>
+
+            <p>
+                Cats! 🐾
+                <br>
+                Those adorable little creatures
+                with their fluffy faces and
+                irresistible cuteness.
+            </p>
+
+        </div>
+
+
+        <!-- ART -->
+
+        <div class="like-card">
+
+            <div class="emoji">🎨</div>
+
+            <h3>Favourite Hobby</h3>
+
+            <p>
+                Art & Drawing! 🖌️
+                <br>
+                Turning imagination into art
+                and bringing beautiful ideas
+                to life, one drawing at a time.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ENDING -->
+
+    <section class="final-message">
+
+        <h2>Just a Little Reminder 💌</h2>
+
+        <p>
+            Never stop exploring, creating,
+            dreaming and being yourself.
+            <br>
+            Stay happy, keep smiling and keep shining!🌻
+        </p>
+
+    </section>
+
+
+    <footer>
+        For Sambhavi 🌸
+    </footer>
+
+</div>
+
+
+<script>
+
+// CHANGE THIS TO SAMBHAVI'S ACTUAL DOB
+// FORMAT: YYYY-MM-DD
+
+const correctDOB = "2010-07-30";
+
+
+function unlockPage() {
+
+    const enteredDOB = document.getElementById("dob").value;
+
+    const error = document.getElementById("error");
+
+    if (!enteredDOB) {
+
+        error.innerText =
+            "Please enter your birthday first! 🎂";
+
+        return;
+
+    }
+
+    if (enteredDOB === correctDOB) {
+
+        error.innerText = "";
+
+        document.getElementById("loginScreen").style.display = "none";
+
+        document.getElementById("mainPage").style.display = "block";
+
+        window.scrollTo(0, 0);
+
+    } else {
+
+        error.innerText =
+            "Oops! That's not the correct date. Try again! 💗";
+
+    }
+
+}
+
+
+// FLOATING HEARTS AND FLOWERS
+
+const decorations = [
+    "💗", "💕", "🌸", "✨", "🦋", "🌷"
+];
+
+function createDecoration() {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    item.innerText =
+        decorations[
+            Math.floor(Math.random() * decorations.length)
+        ];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    item.style.animationDuration =
+        (6 + Math.random() * 5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, 11000);
+
+}
+
+setInterval(createDecoration, 650);
+
+</script>
+
+</body>
+</html>
